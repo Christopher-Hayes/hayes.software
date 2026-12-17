@@ -65,7 +65,7 @@
       {% block content %}{% endblock %}
     </div>
   </div>
-  <footer class="mt-8 md:mt-16 mb-8 md:mb-20 w-full px-4 max-w-2xl mx-auto flex gap-3">
+  <footer class="mt-8 md:mt-16 mb-4 md:mb-6 w-full px-4 max-w-2xl mx-auto flex gap-3">
     <a class="px-3.5 group flex justify-center items-center text-fg border border-fg dark:border-border bg-border dark:bg-bg hover:bg-primary-highlight hover:border-primary-highlight focus:bg-primary-highlight focus:border-primary-highlight focus:outline-2 focus:outline-offset-4 focus:outline-fg focus:outline-dashed"
       href="#to-top-of-page-anchor">
       <span class="sr-only">Jump back to top</span>
@@ -93,6 +93,9 @@
       </a>
     </div>
   </footer>
+  <p class="mb-12 mt-4 px-4 text-center text-xs text-fg-muted">
+    Cookie-less analytics with <a href="https://plausible.io" target="_blank" rel="noopener noreferrer" class="text-fg hover:text-fg dark:hover:text-bg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">Plausible</a>
+  </p>
   <script type="module">
     const runDeferredScripts = async () => {
       try {
