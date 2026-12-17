@@ -1,7 +1,7 @@
 {
 	"name": "hayes-software",
 	"description": "My personal blog running 11ty",
-	"version": "2.1.6",
+	"version": "2.2.0",
 	"packageManager": "pnpm@12.28.0",
 	"main": "index.js",
 	"repository": {
