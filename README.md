@@ -2,7 +2,7 @@
 
 **:iphone: Website URL:** https://hayes.software
 
-**:zap: Speedlify performance stats:** [https://web-perf.netlify.app](https://web-perf.netlify.app/personal-site/)
+**:zap: Speedlify performance:** [speedlify.dev/site/www-hayes-software](https://www.speedlify.dev/site/www-hayes-software/)
 
 ## :package: 11ty template: [11st-Starter-Kit](https://github.com/stefanfrede/11st-starter-kit)
 
