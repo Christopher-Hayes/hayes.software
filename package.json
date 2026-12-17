@@ -93,6 +93,7 @@
 	"dependencies": {
 		"@alpinejs/collapse": "^3.10.5",
 		"@alpinejs/focus": "^3.10.5",
+		"@plausible-analytics/tracker": "^0.4.7",
 		"@primer/css": "^21.3.3",
 		"alpinejs": "^3.10.5",
 		"core-js": "^3.26.1",
