@@ -13,19 +13,19 @@
 ### Install
 
 ```bash
-yarn
+pnpm install
 ```
 
 ### Development
 
 ```bash
-yarn dev
+pnpm dev
 ```
 
 ### Production
 
 ```bash
-yarn build
+pnpm build
 ```
 
 ## Performance Strategies

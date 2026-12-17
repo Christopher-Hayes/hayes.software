@@ -16,8 +16,7 @@ report.html
 .eslintcache
 .stylelintcache
 
-# Local Netlify folder
-.netlify
+# Local folders
 .obsidian
 .husky
 .DS_Store

@@ -1,10 +1,10 @@
 [phases.setup]
-nixPkgs = ["nodejs", "yarn"]
+nixPkgs = ["nodejs", "pnpm"]
 
 [phases.build]
 cmds = [
-  "yarn install",
-  "yarn build"
+  "pnpm install --frozen-lockfile",
+  "pnpm build"
 ]
 
 # Specify the publish directory

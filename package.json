@@ -2,6 +2,7 @@
 	"name": "hayes-software",
 	"description": "My personal blog running 11ty",
 	"version": "2.1.6",
+	"packageManager": "pnpm@12.28.0",
 	"main": "index.js",
 	"repository": {
 		"type": "git",
@@ -48,7 +49,7 @@
 		"format:stylelint": "npx stylelint \"src/**/*.css\" --fix",
 		"format:eslint": "npx eslint --ext .js src/ --fix",
 		"validate": "run-s build lint",
-		"setup": "npm install && npm run validate",
+		"setup": "pnpm install && pnpm validate",
 		"unsplash": "node scripts/getUnsplashPhoto.js"
 	},
 	"devDependencies": {

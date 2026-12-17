@@ -1,14 +1,14 @@
 const axios = require('axios')
 
 // Runs as a `postbuild` step (see package.json), so it fires automatically
-// right after `yarn build` - including nixpacks' `yarn build` in Coolify's
+// right after `pnpm build` - including nixpacks' `pnpm build` in Coolify's
 // deploy pipeline. It intentionally does NOT call `dotenv.config()` like
 // getUnsplashPhoto.js does: the real Cloudflare secrets are only ever
 // injected directly into the process environment (by Coolify in CI/CD, or
 // by `bw-run` locally) - never parsed from the committed .env file, which
 // holds `bw://...` placeholder references, not real values. Skipping
 // whenever the token isn't a real injected secret is what keeps a plain
-// local `yarn build` from ever touching the production cache.
+// local `pnpm build` from ever touching the production cache.
 
 const DOMAIN = 'hayes.software'
 const CLOUDFLARE_API_TOKEN = process.env.CLOUDFLARE_API_TOKEN
