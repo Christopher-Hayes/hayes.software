@@ -1,5 +1,18 @@
+import { init as StartPlausible } from '@plausible-analytics/tracker'
+
 window.mainContentWrapper = document.querySelector('#main-content-wrapper')
 window.pageListeners = []
+
+// Plausible is an analytics solution for privacy, performance, and simplicity
+StartPlausible({
+  domain: 'hayes.software',
+  autoCapturePageviews: true,
+  outboundLinks: true,
+  formSubmissions: false,
+  captureOnLocalhost: false,
+  logging: true,
+  bindToWindow: true,
+})
 
 // Sync the nav's aria-current to whatever page is showing. Eleventy sets
 // this correctly on the initial server-rendered load; this covers the SPA
