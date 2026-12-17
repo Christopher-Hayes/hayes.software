@@ -1,7 +1,7 @@
 const axios = require('axios')
 
 // Runs as a `postbuild` step (see package.json), so it fires automatically
-// right after `pnpm build` - including nixpacks' `pnpm build` in Coolify's
+// right after `pnpm build` - including the `pnpm build` run by Coolify's
 // deploy pipeline. It intentionally does NOT call `dotenv.config()` like
 // getUnsplashPhoto.js does: the real Cloudflare secrets are only ever
 // injected directly into the process environment (by Coolify in CI/CD, or
