@@ -457,8 +457,8 @@ module.exports = function (config) {
                 <span class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">@chris</span>@nutmeg.social
               </div>
               <div class="flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base font-sharpie uppercase">
-                <div class="px-2 pt-0.5 pb-0.5 text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">3.3k posts</div>
-                <div class="grow px-2 pt-0.5 pb-0.5 text-end text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">196 followers</div>
+                <div class="px-2 pt-0.5 pb-0.5 text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">5.3k posts</div>
+                <div class="grow px-2 pt-0.5 pb-0.5 text-end text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">251 followers</div>
               </div>
             </div>
           </a>

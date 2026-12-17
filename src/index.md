@@ -6,7 +6,7 @@ meta:
 intro:
   title: Chris Hayes
   emp: Hey!
-  desc: Im Chris Hayes, welcome to my site.
+  desc: Im Chris Hayes, a creative web dev.
 ---
 
 ## About me
@@ -37,4 +37,4 @@ I run [nutmeg.social,](https://nutmeg.social/about) a Mastodon server for [#Conn
 
 ## This site
 
-Built on **11ty** with **Tailwind** and **Alpine**. Managed with **Coolify**, on **Hetzner**, behind **Cloudflare**. Typed in **Luciole** and my font, **“Fat Sharpie.”** I've documented some of this in [“Why 11ty with Alpine”](/blog/site-update-2024) and my [“Move to Hetzner and Coolify.”](/blog/hetzner-with-coolify)
+Built on **11ty** with **Tailwind** and **Alpine**. Managed with **Coolify**, on **LAN**, behind **Cloudflare**. Typed in **Luciole** and my font, **“Fat Sharpie.”** I've documented some of this in [“Why 11ty with Alpine”](/blog/site-update-2024) and my [“Move to Hetzner and Coolify.”](/blog/hetzner-with-coolify)
