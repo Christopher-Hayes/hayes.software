@@ -257,9 +257,12 @@ a:focus {
   }
 
   em {
-    @apply inline-block relative top-[1px] pt-[1px] px-1.5 dark:px-0 font-display not-italic leading-[0.65] tracking-wide bg-primary dark:bg-transparent text-fg dark:text-fg-highlight;
+    @apply inline relative top-[1px] pt-[1px] px-1.5 dark:px-0 font-display not-italic leading-[0.65] tracking-wide text-fg dark:text-fg-highlight;
+    /* A one-colour gradient, so the highlight can be sized separately from the text box */
+    @apply bg-gradient-to-r from-primary to-primary bg-no-repeat bg-center box-decoration-clone dark:bg-none;
 
     font-size: 20px;
+    background-size: 100% calc(0.65em + 1px);
 
     @media (min-width: 768px) {
       font-size: 23px;
@@ -267,6 +270,13 @@ a:focus {
   }
   strong {
     @apply font-rakkas text-[115%] tracking-wide;
+  }
+  blockquote {
+    @apply relative bg-bg-raised dark:bg-bg-raised border-l-4 border-l-primary dark:border-l-primary px-4 py-2 my-6;
+
+    p {
+      @apply mt-0 mb-0 text-lg text-fg dark:text-fg-highlight;
+    }
   }
   ul,
   ol {
@@ -298,18 +308,34 @@ a:focus {
     @apply py-8;
       
     figcaption {
-      @apply hidden md:flex absolute top-1/3 max-w-[20rem] font-sharpie uppercase leading-snug;
+      @apply hidden md:flex absolute top-1/3 max-w-[20rem] font-sans leading-snug;
 
       p {
-        @apply block bg-bg-raised text-xl text-fg dark:text-fg border border-fg dark:border-border px-4 pb-3 pt-3.5;
+        @apply block bg-bg-raised text-lg text-fg dark:text-fg border border-fg dark:border-border px-4 pb-3 pt-3.5;
 
         strong {
-          @apply font-sharpie text-xl;
+          @apply font-display text-[1.25rem];
         }
       }
       button {
         @apply bg-bg-raised font-luciole text-sm;
       }
+    }
+  }
+  .sidenote {
+    /* No "top" is set, so when absolute it stays at the height where it was
+       written. xl is the first width with enough room in the left margin. */
+    @apply my-8 font-sans leading-snug xl:absolute xl:right-full xl:mr-8 xl:-mt-16 xl:mb-0 xl:w-64;
+
+    p {
+      @apply my-0 bg-bg-raised text-lg text-fg border border-fg dark:border-border px-4 pb-3 pt-3.5;
+
+      strong, em {
+        @apply text-primary-highlight dark:text-primary text-[1.4rem] tracking-[0.035em];
+      }
+    }
+    p + p {
+      @apply border-t-0 pt-0;
     }
   }
   hr {

@@ -42,7 +42,7 @@ Moreover, by judiciously controlling render cycles—suspending frame rendering 
 
 The configurator has since become an interactive cornerstone on the Endless Pools website, offering customers an engaging and personalized shopping experience.
 
-🌊 Experience the configurator: [Endless Pools 3D Product Configurator](https://www.endlesspools.com/build)
+🌊 Try it out: [EndlessPools 3D Pool Builder](https://www.endlesspools.com/build)
 
 Please note, the source code for this project is not publicly available. This project was managed, executed and delivered by [Reality Interactive](https://www.realityi.com/). I was the lead engineer on this project at the time.
 
@@ -56,7 +56,7 @@ We had to optimize A LOT, which meant while I'd still find the editor useful, th
 
 I did enjoy the using the 3d editor, I just didn't use it in the way I imagined.
 
-#### The PlayCanvas3D Engine
+### The PlayCanvas3D Engine
 
 As far as the 3D engine PlayCanvas built goes, it doesn't quite have the feature set (and community support) that THREE.js has. There were even features that Babylon.js had that PlayCanvas3D didn't.
 
@@ -64,7 +64,7 @@ But, even then it still had a ton of features, the docs are good, and the develo
 
 Which leads me to the next topic..
 
-#### Community and Developer Support
+### Community and Developer Support
 
 The community and developer support was brilliant.
 

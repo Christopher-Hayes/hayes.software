@@ -29,13 +29,17 @@ function getImageDimensions(srcUrl) {
       try {
         return imageSize(fs.readFileSync(candidate))
       } catch (error) {
-        console.warn(`Warning: Could not read dimensions for "${srcUrl}": ${error.message}`)
+        console.warn(
+          `Warning: Could not read dimensions for "${srcUrl}": ${error.message}`,
+        )
         return null
       }
     }
   }
 
-  console.warn(`Warning: Could not find image on disk for "${srcUrl}" - no width/height attributes will be added.`)
+  console.warn(
+    `Warning: Could not find image on disk for "${srcUrl}" - no width/height attributes will be added.`,
+  )
   return null
 }
 
@@ -43,18 +47,20 @@ function getImageDimensions(srcUrl) {
 // Enables IntelliSense for Tailwind classes in Lit components
 function tw(strings, ...values) {
   return strings.reduce((result, str, i) => {
-    return result + str + (values[i] ?? '');
-  }, '');
+    return result + str + (values[i] ?? '')
+  }, '')
 }
 
-const defaultLinkOpen = md.renderer.rules.link_open || ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options))
+const defaultLinkOpen =
+  md.renderer.rules.link_open ||
+  ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options))
 
 const REL_ME_LINKS = [
   'https://github.com/Christopher-Hayes',
   'https://codeberg.org/chris-hayes',
 ]
 
-md.renderer.rules.link_open = function(tokens, idx, options, env, self) {
+md.renderer.rules.link_open = function (tokens, idx, options, env, self) {
   const href = tokens[idx].attrGet('href') || ''
   const target = /^https?:\/\//.test(href) ? '_blank' : '_self'
 
@@ -67,27 +73,30 @@ md.renderer.rules.link_open = function(tokens, idx, options, env, self) {
     tokens[idx].attrSet('rel', (tokens[idx].attrGet('rel') || '') + ' noopener')
   }
 
-  return defaultLinkOpen(tokens, idx, options, env, self) + '<span class="link-text">'
+  return (
+    defaultLinkOpen(tokens, idx, options, env, self) +
+    '<span class="link-text">'
+  )
 }
 
-md.renderer.rules.link_close = function(tokens, idx, options, env, self) {
+md.renderer.rules.link_close = function (tokens, idx, options, env, self) {
   let icon = '#logo-square'
 
   // href is on the link_open token, not link_close — walk back to find it
-  let i = idx;
-  while (i >= 0 && tokens[i].type !== 'link_open') i--;
-  const href = i >= 0 ? tokens[i].attrGet('href') : '';
+  let i = idx
+  while (i >= 0 && tokens[i].type !== 'link_open') i--
+  const href = i >= 0 ? tokens[i].attrGet('href') : ''
 
   if (/^https?:\/\/en\.wikipedia\.org/.test(href)) {
-    icon = '#wikipedia-logo';
+    icon = '#wikipedia-logo'
   } else if (/^https?:\/\/codeberg\.org/.test(href)) {
-    icon = '#codeberg-logo';
+    icon = '#codeberg-logo'
   } else if (/^https?:\/\/github\.com/.test(href)) {
-    icon = '#github-logo';
+    icon = '#github-logo'
   } else if (/^https?:\/\/nutmeg\.social/.test(href)) {
-    icon = '#mastodon-logo';
+    icon = '#mastodon-logo'
   } else if (/^https?:\/\//.test(href)) {
-    icon = '#icon-external';
+    icon = '#icon-external'
   }
 
   // Every icon except the internal-link default means this link opens in a
@@ -101,7 +110,11 @@ md.renderer.rules.link_close = function(tokens, idx, options, env, self) {
         <use href="${icon}"/>
       </svg>
     </span>
-    ${opensNewWindow ? '<span class="sr-only"> (opens in a new window)</span>' : ''}
+    ${
+      opensNewWindow
+        ? '<span class="sr-only"> (opens in a new window)</span>'
+        : ''
+    }
   </a>`
 }
 
@@ -159,33 +172,43 @@ module.exports = function (config) {
 
   config.addShortcode('link', function (href, text) {
     let icon = '#logo-square'
-    const rel = REL_ME_LINKS.includes(href) ? 'me' : (/^https?:\/\//.test(href) ? 'noopener' : '')
+    const rel = REL_ME_LINKS.includes(href)
+      ? 'me'
+      : /^https?:\/\//.test(href)
+      ? 'noopener'
+      : ''
     const target = /^https?:\/\//.test(href) ? '_blank' : '_self'
 
     if (/^https?:\/\/en\.wikipedia\.org/.test(href)) {
-      icon = '#wikipedia-logo';
+      icon = '#wikipedia-logo'
     } else if (/^https?:\/\/codeberg\.org/.test(href)) {
-      icon = '#codeberg-logo';
+      icon = '#codeberg-logo'
     } else if (/^https?:\/\/github\.com/.test(href)) {
-      icon = '#github-logo';
-    } else if (/^https?:\/\/nutmeg\.social/.test(href) || /^https?:\/\/mastodon\.social/.test(href) || /^https?:\/\/mastodon\.art/.test(href)) {
-      icon = '#mastodon-logo';
+      icon = '#github-logo'
+    } else if (
+      /^https?:\/\/nutmeg\.social/.test(href) ||
+      /^https?:\/\/mastodon\.social/.test(href) ||
+      /^https?:\/\/mastodon\.art/.test(href)
+    ) {
+      icon = '#mastodon-logo'
     } else if (/^https?:\/\/pixelfed\.social/.test(href)) {
-      icon = '#pixelfed-logo';
+      icon = '#pixelfed-logo'
     } else if (/^https?:\/\/bookwyrm\.social/.test(href)) {
-      icon = '#bookwyrm-logo';
+      icon = '#bookwyrm-logo'
     } else if (/^https?:\/\//.test(href)) {
-      icon = '#icon-external';
+      icon = '#icon-external'
     }
 
-    return html`<a href="${href}" target="${target}" rel="${rel}"
-        class="box-link no-prose">
-      <span class="link-text">
-        ${text}
-      </span>
+    return html`<a
+      href="${href}"
+      target="${target}"
+      rel="${rel}"
+      class="box-link no-prose"
+    >
+      <span class="link-text"> ${text} </span>
       <span class="link-icon">
         <svg aria-hidden="true" focusable="false">
-          <use href="${icon}"/>
+          <use href="${icon}" />
         </svg>
       </span>
     </a>`
@@ -211,7 +234,9 @@ module.exports = function (config) {
           src="${src}"
           alt=""
           ${dims ? `width="${dims.width}" height="${dims.height}"` : ''}
-          class="mx-0 mt-24 mb-20 h-full w-full object-cover object-center transition-opacity ${hideBorder ? '' : 'border-2 border-border'} transform scale-105 md:scale-150"
+          class="mx-0 mt-24 mb-20 h-full w-full object-cover object-center transition-opacity ${hideBorder
+            ? ''
+            : 'border-2 border-border'} transform scale-105 md:scale-150"
           loading="lazy"
         />
       </picture>
@@ -219,14 +244,32 @@ module.exports = function (config) {
         class="-mb-3 -mt-0 flex w-full gap-4 pr-4 text-justify text-xs"
         style="right: ${hideBorder ? '-30rem' : '-34rem'}"
       >
-        <img
-          src="/images/alt-text-icon.svg"
-          loading="lazy"
-          alt=""
-          class="mt-8 h-7 w-7"
-        />
+          <svg
+            class="mt-8 h-16 w-16 text-fg-highlight"
+            xmlns="http://www.w3.org/2000/svg"
+            xml:space="preserve"
+            viewBox="0 0 5.497 5.184"
+          >
+            <g style="fill:currentColor;">
+              <path
+                d="M2597.144 3405.453c-.021.08 0 .17-.013.254 0 .045-.013.128.058.112h.45c0 .13 0 .263.013.393.03.043.103.013.15.022.07-.013.145.013.212-.013.022-.082 0-.174.013-.26v-.503c-.03-.044-.104-.013-.15-.021-.238 0-.477-.013-.713 0h-.013zm.513 4.185c-.02.082 0 .173-.013.26v.33c-.163 0-.33-.013-.492 0-.044.03-.013.103-.022.15 0 .073-.013.151.013.222.082.02.174 0 .26.013h.598c.044-.03.013-.103.021-.151v-.808c-.03-.044-.102-.013-.15-.02-.07.012-.145-.014-.212.012zm-4.793 0c-.022.082 0 .173-.013.26v.693c.03.044.103.013.15.02h.713c.044-.031.013-.102.021-.15 0-.072.013-.15-.013-.221-.082-.022-.173 0-.26-.013h-.235v-.578c-.03-.044-.104-.013-.15-.02-.073.012-.152-.014-.222.012zm0-4.185c-.022.082 0 .174-.013.26v.503c.03.044.103.013.15.02.074-.013.151.013.222-.013.02-.082 0-.174.013-.26.014-.046-.03-.15.029-.15h.454c.044-.03.013-.103.022-.15 0-.07.013-.145-.013-.212-.082-.02-.174 0-.26-.013-.199 0-.4-.013-.598 0h-.013z"
+                style="fill:currentColor;fill-opacity:1;stroke:none;stroke-width:.0102442;stroke-linecap:square;stroke-dasharray:none;stroke-dashoffset:0;paint-order:fill markers stroke"
+                transform="translate(-2592.683 -3405.431)"
+              />
+              <path
+                d="M2593.838 3408.935q-.133.133-.259.185-.122.052-.285.052-.285 0-.448-.17-.163-.174-.163-.463 0-.319.233-.475.237-.155.719-.155h.13V3407.827q0-.1-.086-.144-.08-.048-.255-.048-.145 0-.27.026-.127.022-.297.085v-.581q.152-.044.322-.067.17-.022.36-.022.518 0 .737.222.222.223.222.726v1.108h-.574l-.074-.193zm-.155-.648q-.152 0-.223.048-.067.048-.067.166 0 .09.044.137.044.048.123.048.08 0 .159-.037.082-.04.111-.093v-.27zm2.287-2.086v2.93h-.741v-2.93zm2.21 2.882q-.123.044-.257.063-.133.022-.274.022-.378 0-.596-.196-.215-.2-.215-.549v-.755h-.326v-.556h.326v-.533h.741v.533h.563v.556h-.563v.518q0 .2.059.274.063.07.211.07.063 0 .145-.01.085-.016.185-.042z"
+                aria-label="alt"
+                style='font-weight:700;font-size:3.70417px;line-height:1.2;font-family:Luciole;-inkscape-font-specification:"Luciole Bold";text-align:center;letter-spacing:.171979px;word-spacing:0;text-anchor:middle;stroke:url(#swatch91);stroke-width:0;stroke-linecap:square;paint-order:fill markers stroke'
+                transform="translate(-2592.683 -3405.431)"
+              />
+            </g>
+          </svg>
         <div class="flex flex-col items-start gap-1">
-          <div class="prose prose-sm text-fg prose-strong:text-fg dark:prose-strong:text-fg-highlight">${renderedAlt.trim()}</div>
+          <div
+            class="prose prose-sm text-fg prose-strong:text-fg dark:prose-strong:text-fg-highlight"
+          >
+            ${renderedAlt.trim()}
+          </div>
           <button
             @click="showImageOverlay()"
             class="border border-fg dark:border-bg-raised px-3 pb-1 pt-2 text-fg dark:text-fg-highlight hover:text-fg hover:border-fg hover:bg-primary dark:hover:border-bg dark:hover:bg-primary dark:hover:text-bg focus:text-fg focus:border-fg focus:bg-primary dark:focus:border-bg dark:focus:bg-primary dark:focus:text-bg"
@@ -238,58 +281,99 @@ module.exports = function (config) {
     </figure>`
   })
 
-  config.addShortcode('figureThemed', function (srcLight, srcDark, alt, hideBorder = false) {
-    if (!alt) { console.warn(`Warning: Missing alt text for image with src "${srcLight}". Please provide alt text for accessibility.`) }
+  config.addShortcode(
+    'figureThemed',
+    function (srcLight, srcDark, alt, hideBorder = false) {
+      if (!alt) {
+        console.warn(
+          `Warning: Missing alt text for image with src "${srcLight}". Please provide alt text for accessibility.`,
+        )
+      }
 
-    const renderedAlt = md.render(alt)
-    // srcLight is the <img> fallback src, so its dimensions are the ones
-    // that matter for the browser's aspect-ratio reservation.
-    const dims = getImageDimensions(srcLight)
+      const renderedAlt = md.render(alt)
+      // srcLight is the <img> fallback src, so its dimensions are the ones
+      // that matter for the browser's aspect-ratio reservation.
+      const dims = getImageDimensions(srcLight)
 
-    // See the 'figure' shortcode above for why this is alt="" rather than
-    // alt="${alt}" - the figcaption below already fully describes the
-    // image, so a non-empty alt here would just be read out twice.
-    return html`<figure
-      x-data="{ showImageOverlay() { this.$dispatch('show-image-overlay', this.$refs.img.currentSrc); } }"
-      class="group relative"
-    >
-      <picture>
-        <source srcset="${srcDark}" media="(prefers-color-scheme: dark)" />
-        <source srcset="${srcLight}" media="(prefers-color-scheme: light)" />
-        <img
-          x-ref="img"
-          src="${srcLight}"
-          alt=""
-          ${dims ? `width="${dims.width}" height="${dims.height}"` : ''}
-          class="mx-0 my-20 h-full w-full object-cover object-center transition-opacity ${hideBorder ? '' : 'border-2 border-border'} transform scale-105 md:scale-125"
-          loading="lazy"
-        />
-      </picture>
-      <figcaption
-        class="-mb-3 -mt-0 flex w-full gap-4 pr-4 text-justify text-xs"
-        style="right: ${hideBorder ? '-30rem' : '-34rem'};"
+      // See the 'figure' shortcode above for why this is alt="" rather than
+      // alt="${alt}" - the figcaption below already fully describes the
+      // image, so a non-empty alt here would just be read out twice.
+      return html`<figure
+        x-data="{ showImageOverlay() { this.$dispatch('show-image-overlay', this.$refs.img.currentSrc); } }"
+        class="group relative"
       >
-        <img
-          src="/images/alt-text-icon.svg"
-          loading="lazy"
-          alt=""
-          class="mt-8 h-7 w-7"
-        />
-        <div class="flex flex-col items-start gap-1">
-          <div class="prose prose-sm text-fg prose-strong:text-fg dark:prose-strong:text-fg-highlight">${renderedAlt.trim()}</div>
-          <button
-            @click="showImageOverlay()"
-            class="border border-fg dark:border-bg-raised px-3 pb-1 pt-2 text-fg dark:text-fg-highlight hover:text-fg hover:border-fg hover:bg-primary dark:hover:border-bg dark:hover:bg-primary dark:hover:text-bg focus:text-fg focus:border-fg focus:bg-primary dark:focus:border-bg dark:focus:bg-primary dark:focus:text-bg"
+        <picture>
+          <source srcset="${srcDark}" media="(prefers-color-scheme: dark)" />
+          <source srcset="${srcLight}" media="(prefers-color-scheme: light)" />
+          <img
+            x-ref="img"
+            src="${srcLight}"
+            alt=""
+            ${dims ? `width="${dims.width}" height="${dims.height}"` : ''}
+            class="mx-0 my-20 h-full w-full object-cover object-center transition-opacity ${hideBorder
+              ? ''
+              : 'border-2 border-border'} transform scale-105 md:scale-125"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption
+          class="-mb-3 -mt-0 flex w-full gap-4 pr-4 text-justify text-xs"
+          style="right: ${hideBorder ? '-30rem' : '-34rem'};"
+        >
+          <svg
+            class="mt-8 h-16 w-16 text-fg-highlight"
+            xmlns="http://www.w3.org/2000/svg"
+            xml:space="preserve"
+            viewBox="0 0 5.497 5.184"
           >
-            Enbiggen image
-          </button>
-        </div>
-      </figcaption>
-    </figure>`
+            <g style="fill:currentColor;">
+              <path
+                d="M2597.144 3405.453c-.021.08 0 .17-.013.254 0 .045-.013.128.058.112h.45c0 .13 0 .263.013.393.03.043.103.013.15.022.07-.013.145.013.212-.013.022-.082 0-.174.013-.26v-.503c-.03-.044-.104-.013-.15-.021-.238 0-.477-.013-.713 0h-.013zm.513 4.185c-.02.082 0 .173-.013.26v.33c-.163 0-.33-.013-.492 0-.044.03-.013.103-.022.15 0 .073-.013.151.013.222.082.02.174 0 .26.013h.598c.044-.03.013-.103.021-.151v-.808c-.03-.044-.102-.013-.15-.02-.07.012-.145-.014-.212.012zm-4.793 0c-.022.082 0 .173-.013.26v.693c.03.044.103.013.15.02h.713c.044-.031.013-.102.021-.15 0-.072.013-.15-.013-.221-.082-.022-.173 0-.26-.013h-.235v-.578c-.03-.044-.104-.013-.15-.02-.073.012-.152-.014-.222.012zm0-4.185c-.022.082 0 .174-.013.26v.503c.03.044.103.013.15.02.074-.013.151.013.222-.013.02-.082 0-.174.013-.26.014-.046-.03-.15.029-.15h.454c.044-.03.013-.103.022-.15 0-.07.013-.145-.013-.212-.082-.02-.174 0-.26-.013-.199 0-.4-.013-.598 0h-.013z"
+                style="fill:currentColor;fill-opacity:1;stroke:none;stroke-width:.0102442;stroke-linecap:square;stroke-dasharray:none;stroke-dashoffset:0;paint-order:fill markers stroke"
+                transform="translate(-2592.683 -3405.431)"
+              />
+              <path
+                d="M2593.838 3408.935q-.133.133-.259.185-.122.052-.285.052-.285 0-.448-.17-.163-.174-.163-.463 0-.319.233-.475.237-.155.719-.155h.13V3407.827q0-.1-.086-.144-.08-.048-.255-.048-.145 0-.27.026-.127.022-.297.085v-.581q.152-.044.322-.067.17-.022.36-.022.518 0 .737.222.222.223.222.726v1.108h-.574l-.074-.193zm-.155-.648q-.152 0-.223.048-.067.048-.067.166 0 .09.044.137.044.048.123.048.08 0 .159-.037.082-.04.111-.093v-.27zm2.287-2.086v2.93h-.741v-2.93zm2.21 2.882q-.123.044-.257.063-.133.022-.274.022-.378 0-.596-.196-.215-.2-.215-.549v-.755h-.326v-.556h.326v-.533h.741v.533h.563v.556h-.563v.518q0 .2.059.274.063.07.211.07.063 0 .145-.01.085-.016.185-.042z"
+                aria-label="alt"
+                style='font-weight:700;font-size:3.70417px;line-height:1.2;font-family:Luciole;-inkscape-font-specification:"Luciole Bold";text-align:center;letter-spacing:.171979px;word-spacing:0;text-anchor:middle;stroke:url(#swatch91);stroke-width:0;stroke-linecap:square;paint-order:fill markers stroke'
+                transform="translate(-2592.683 -3405.431)"
+              />
+            </g>
+          </svg>
+          <div class="flex flex-col items-start gap-1">
+            <div
+              class="prose prose-sm text-fg prose-strong:text-fg dark:prose-strong:text-fg-highlight"
+            >
+              ${renderedAlt.trim()}
+            </div>
+            <button
+              @click="showImageOverlay()"
+              class="border border-fg dark:border-bg-raised px-3 pb-1 pt-2 text-fg dark:text-fg-highlight hover:text-fg hover:border-fg hover:bg-primary dark:hover:border-bg dark:hover:bg-primary dark:hover:text-bg focus:text-fg focus:border-fg focus:bg-primary dark:focus:border-bg dark:focus:bg-primary dark:focus:text-bg"
+            >
+              Enbiggen image
+            </button>
+          </div>
+        </figcaption>
+      </figure>`
+    },
+  )
+
+  // A note in the left margin on wide screens, inline everywhere else.
+  // Usage: {% sidenote "optional-id" %}Markdown text{% endsidenote %}
+  config.addPairedShortcode('sidenote', function (content, id = '') {
+    // Kept on one line: markdown processes this output again, and blank or
+    // indented lines would break it out of the HTML block.
+    return `<aside class="sidenote"${
+      id ? ` id="${id}"` : ''
+    }>${md.render(content.trim()).trim()}</aside>`
   })
 
-  config.addShortcode('video', function (src, caption = "") {
-    if (!caption) { console.warn(`Warning: Missing caption for video "${src}". Please provide a caption for accessibility.`) }
+  config.addShortcode('video', function (src, caption = '') {
+    if (!caption) {
+      console.warn(
+        `Warning: Missing caption for video "${src}". Please provide a caption for accessibility.`,
+      )
+    }
     const renderedCaption = caption ? md.render(caption) : ''
 
     return html`<figure
@@ -333,9 +417,15 @@ module.exports = function (config) {
       <figcaption
         class="-mb-3 -mt-0 flex w-full gap-4 pr-4 text-justify text-xs"
         style="right: -34rem;"
-        >
+      >
         <div class="flex flex-col items-start gap-1">
-          ${renderedCaption ? html`<div class="prose prose-sm text-fg-muted prose-strong:text-fg dark:prose-strong:text-fg-highlight">${renderedCaption.trim()}</div>` : ''}
+          ${renderedCaption
+            ? html`<div
+                class="prose prose-sm text-fg-muted prose-strong:text-fg dark:prose-strong:text-fg-highlight"
+              >
+                ${renderedCaption.trim()}
+              </div>`
+            : ''}
           <div class="flex gap-2">
             <button
               @click="togglePlayPause()"
@@ -364,61 +454,122 @@ module.exports = function (config) {
       <div
         class="no-prose mt-2 -mb-4 w-full flex justify-center"
         style="container-type: inline-size;"
-        >
+      >
         <div class="grow border-y border-border"></div>
-        <social-wrapper class="grid grid-cols-2 md:grid-cols-3 border border-fg">
-          <a href="https://github.com/Christopher-Hayes" target="_blank" rel="noopener"
-            class="${css.card}">
-            <div class="flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg">
+        <social-wrapper
+          class="grid grid-cols-2 md:grid-cols-3 border border-fg"
+        >
+          <a
+            href="https://github.com/Christopher-Hayes"
+            target="_blank"
+            rel="noopener"
+            class="${css.card}"
+          >
+            <div
+              class="flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg"
+            >
               <div class="flex">
-                <svg class="overflow-visible w-10 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg">
+                <svg
+                  class="overflow-visible w-10 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg"
+                >
                   <use href="#github-logo" />
                 </svg>
                 <span
-                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">GitHub</span>
+                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >GitHub</span
+                >
               </div>
-              <div class="px-2 pt-1 text-lg font-sharpie uppercase text-fg leading-snug group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">
-                <span class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">@Christopher-Hayes</span>
+              <div
+                class="px-2 pt-1 text-lg font-sharpie uppercase text-fg leading-snug group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+              >
+                <span
+                  class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >@Christopher-Hayes</span
+                >
               </div>
-              <div class="font-sharpie uppercase flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base">
-                <div class="px-2 pt-0.5 text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">94 repos</div>
-                <div class="grow px-2 pt-0.5 text-end text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">311 stars</div>
+              <div
+                class="font-sharpie uppercase flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base"
+              >
+                <div
+                  class="px-2 pt-0.5 text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                >
+                  94 repos
+                </div>
+                <div
+                  class="grow px-2 pt-0.5 text-end text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                >
+                  311 stars
+                </div>
               </div>
             </div>
           </a>
-          <a href="https://codeberg.org/Chris-Hayes" target="_blank" rel="noopener"
-            class="${css.card} border-l border-fg">
-            <div class="h-full flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg">
+          <a
+            href="https://codeberg.org/Chris-Hayes"
+            target="_blank"
+            rel="noopener"
+            class="${css.card} border-l border-fg"
+          >
+            <div
+              class="h-full flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg"
+            >
               <div class="flex items-center">
-                <svg class="overflow-visible w-10 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg">
+                <svg
+                  class="overflow-visible w-10 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg"
+                >
                   <use href="#codeberg-logo" />
                 </svg>
                 <span
-                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">Codeberg</span>
+                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >Codeberg</span
+                >
               </div>
-              <div class="grow flex items-center px-2 pt-1 text-lg font-sharpie uppercase leading-snug text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">
-                <span class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">@Chris-Hayes</span>
+              <div
+                class="grow flex items-center px-2 pt-1 text-lg font-sharpie uppercase leading-snug text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+              >
+                <span
+                  class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >@Chris-Hayes</span
+                >
               </div>
-              <div class="font-sharpie uppercase flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">
+              <div
+                class="font-sharpie uppercase flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+              >
                 <div class="px-2 pt-0.5">6 repos</div>
                 <div class="grow px-2 pt-0.5 text-end">1 star</div>
               </div>
             </div>
           </a>
-          <a href="https://gitlab.com/Chris-Hayes" target="_blank" rel="noopener"
-            class="${css.card} border-t md:border-t-0 md:border-l border-fg">
-            <div class="h-full flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg">
+          <a
+            href="https://gitlab.com/Chris-Hayes"
+            target="_blank"
+            rel="noopener"
+            class="${css.card} border-t md:border-t-0 md:border-l border-fg"
+          >
+            <div
+              class="h-full flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg"
+            >
               <div class="flex">
-                <svg class="overflow-visible w-10 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg">
+                <svg
+                  class="overflow-visible w-10 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg"
+                >
                   <use href="#gitlab-logo" />
                 </svg>
                 <span
-                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">GitLab</span>
+                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >GitLab</span
+                >
               </div>
-              <div class="grow flex items-center px-2 pt-1 text-lg font-sharpie uppercase leading-snug text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">
-                <span class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">@Chris-Hayes</span>
+              <div
+                class="grow flex items-center px-2 pt-1 text-lg font-sharpie uppercase leading-snug text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+              >
+                <span
+                  class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >@Chris-Hayes</span
+                >
               </div>
-              <div class="font-sharpie uppercase flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">
+              <div
+                class="font-sharpie uppercase flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+              >
                 <div class="px-2 pt-0.5">4 repos</div>
                 <div class="grow px-2 pt-0.5 text-end">0 stars</div>
               </div>
@@ -440,61 +591,123 @@ module.exports = function (config) {
     return html`
       <div
         class="no-prose mt-2 -mb-4 w-full flex justify-center"
-        style="container-type: inline-size;">
+        style="container-type: inline-size;"
+      >
         <div class="grow border-y border-border"></div>
-        <social-wrapper class="grid grid-cols-2 md:grid-cols-3 dark:group-hover:divide-bg border border-fg">
-          <a href="https://nutmeg.social/@chris" target="_blank" rel="noopener"
-            class="${css.card}">
-            <div class="h-full flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg">
+        <social-wrapper
+          class="grid grid-cols-2 md:grid-cols-3 dark:group-hover:divide-bg border border-fg"
+        >
+          <a
+            href="https://nutmeg.social/@chris"
+            target="_blank"
+            rel="noopener"
+            class="${css.card}"
+          >
+            <div
+              class="h-full flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg"
+            >
               <div class="flex items-center">
-                <svg class="overflow-visible w-10 h-7 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg">
+                <svg
+                  class="overflow-visible w-10 h-7 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg"
+                >
                   <use href="#mastodon-logo" />
                 </svg>
                 <span
-                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">Mastodon</span>
+                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >Mastodon</span
+                >
               </div>
-              <div class="grow flex flex-wrap items-center content-center px-2 pt-1.5 pb-1 text-lg font-sharpie uppercase leading-[1.1] text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">
-                <span class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">@chris</span>@nutmeg.social
+              <div
+                class="grow flex flex-wrap items-center content-center px-2 pt-1.5 pb-1 text-lg font-sharpie uppercase leading-[1.1] text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+              >
+                <span
+                  class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >@chris</span
+                >@nutmeg.social
               </div>
-              <div class="flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base font-sharpie uppercase">
-                <div class="px-2 pt-0.5 pb-0.5 text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">5.3k posts</div>
-                <div class="grow px-2 pt-0.5 pb-0.5 text-end text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">251 followers</div>
+              <div
+                class="flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base font-sharpie uppercase"
+              >
+                <div
+                  class="px-2 pt-0.5 pb-0.5 text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                >
+                  5.3k posts
+                </div>
+                <div
+                  class="grow px-2 pt-0.5 pb-0.5 text-end text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                >
+                  251 followers
+                </div>
               </div>
             </div>
           </a>
-          <a href="https://pixelfed.social/chris-hayes" target="_blank" rel="noopener"
-            class="${css.card} border-l border-fg">
-            <div class="h-full flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg">
+          <a
+            href="https://pixelfed.social/chris-hayes"
+            target="_blank"
+            rel="noopener"
+            class="${css.card} border-l border-fg"
+          >
+            <div
+              class="h-full flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg"
+            >
               <div class="flex items-center">
-                <svg class="overflow-visible w-10 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg">
+                <svg
+                  class="overflow-visible w-10 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg"
+                >
                   <use href="#pixelfed-logo" />
                 </svg>
                 <span
-                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">Pixelfed</span>
+                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >Pixelfed</span
+                >
               </div>
-              <div class="grow flex flex-wrap items-center content-center px-2 pt-1.5 pb-1 text-lg font-sharpie uppercase leading-[1.1] text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">
-                <span class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">@chris-hayes</span>@pixelfed.social
+              <div
+                class="grow flex flex-wrap items-center content-center px-2 pt-1.5 pb-1 text-lg font-sharpie uppercase leading-[1.1] text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+              >
+                <span
+                  class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >@chris-hayes</span
+                >@pixelfed.social
               </div>
-              <div class="flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base font-sharpie uppercase text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">
+              <div
+                class="flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base font-sharpie uppercase text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+              >
                 <div class="px-2 pt-0.5 pb-0.5">29 posts</div>
                 <div class="grow px-2 pt-0.5 pb-0.5 text-end">17 followers</div>
               </div>
             </div>
           </a>
-          <a href="https://bookwyrm.social/user/chris-hayes" target="_blank" rel="noopener"
-            class="${css.card} border-t border-fg md:border-t-0 md:border-l">
-            <div class="h-full flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg">
+          <a
+            href="https://bookwyrm.social/user/chris-hayes"
+            target="_blank"
+            rel="noopener"
+            class="${css.card} border-t border-fg md:border-t-0 md:border-l"
+          >
+            <div
+              class="h-full flex flex-col divide-y divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg"
+            >
               <div class="flex">
-                <svg class="overflow-visible w-10 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg">
+                <svg
+                  class="overflow-visible w-10 aspect-square m-0 px-1.5 text-fg dark:group-hover:text-bg dark:group-focus:text-bg"
+                >
                   <use href="#bookwyrm-logo" />
                 </svg>
                 <span
-                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">BookWyrm</span>
+                  class="px-2 pt-1.5 pb-0.5 text-2xl md:text-3xl font-display text-fg border-l border-fg dark:group-hover:border-bg dark:group-focus:border-bg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >BookWyrm</span
+                >
               </div>
-              <div class="grow flex flex-wrap items-center content-center px-2 pt-1.5 pb-1 text-lg font-sharpie uppercase leading-[1.1] text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">
-                <span class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">@chris-hayes</span>@bookwyrm.social
+              <div
+                class="grow flex flex-wrap items-center content-center px-2 pt-1.5 pb-1 text-lg font-sharpie uppercase leading-[1.1] text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+              >
+                <span
+                  class="text-fg-highlight group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+                  >@chris-hayes</span
+                >@bookwyrm.social
               </div>
-              <div class="flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base font-sharpie uppercase text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg">
+              <div
+                class="flex divide-x divide-fg dark:group-hover:divide-bg dark:group-focus:divide-bg text-base font-sharpie uppercase text-fg group-hover:text-fg dark:group-hover:text-bg group-focus:text-fg dark:group-focus:text-bg"
+              >
                 <div class="px-2 pt-0.5 pb-0.5">30 books</div>
                 <div class="grow px-2 pt-0.5 pb-0.5 text-end">5 followers</div>
               </div>
