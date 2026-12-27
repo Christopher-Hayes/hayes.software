@@ -3,7 +3,7 @@ layout: layouts/post.html
 title: seo_blog_pos_title
 meta:
   desc: seo_blog_meta_desc
-date: YYYY-MM-DD # Remember to put an actual date here
+date: 1970-01-01 # Remember to put an actual date here
 intro:
   image:
     light: /images/blog/slug/screenshot-1-light.png
@@ -13,7 +13,6 @@ intro:
 aiassist: This post was was written in part by <a href='https://chat.openai.com' target='_blank'>ChatGPT</a>.
 tags:
   - featured # Show on homepage
-#  - ai
 #  - automation
 #  - linux
 #  - node

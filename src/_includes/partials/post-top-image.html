@@ -1,68 +1,64 @@
 {% if intro.image.light %}
-  {% assign dims_src = intro.image.light | default: intro.image.dark %}
-  {% assign dims = dims_src | imageDimensions %}
-  <figure x-data="{ showImageOverlay() { this.$dispatch('show-image-overlay', this.$refs.img.currentSrc); } }"
-    class="group relative z-30 post-top-image">
-      <picture>
-        {% if intro.image.dark %}
-          <source
-            media="(prefers-color-scheme: dark)"
-            srcset="{{ intro.image.dark }}"
-            >
-        {% endif %}
-        {% if intro.image.light %}
-          <source
-            media="(prefers-color-scheme: light)"
-            srcset="{{ intro.image.light }}"
-            >
-        {% endif %}
-        <img
-          x-ref="img"
-          {% if intro.image.light %}
-            src="{{ intro.image.light }}"
+{% assign dims_src = intro.image.light | default: intro.image.dark %}
+{% assign dims = dims_src | imageDimensions %}
+<figure x-data="{ showImageOverlay() { this.$dispatch('show-image-overlay', this.$refs.img.currentSrc); } }"
+  class="group relative z-30 post-top-image">
+  <picture>
+    {% if intro.image.dark %}
+    <source media="(prefers-color-scheme: dark)" srcset="{{ intro.image.dark }}">
+    {% endif %}
+    {% if intro.image.light %}
+    <source media="(prefers-color-scheme: light)" srcset="{{ intro.image.light }}">
+    {% endif %}
+    <img x-ref="img" {% if intro.image.light %} src="{{ intro.image.light }}" {% else %} src="{{ intro.image.dark }}" {%
+      endif %} {% comment %} The figcaption below always renders this same alt text visibly, so alt="" here avoids a
+      screen reader announcing it twice. {% endcomment %} alt="" {% if dims.width> 0 %}
+    width="{{ dims.width }}"
+    height="{{ dims.height }}"
+    {% endif %}
+    class="relative z-0 w-full h-full object-cover object-center mx-0 md:mt-16 md:mb-24 border-2 border-border transform
+    scale-105 md:scale-150"
+    loading="eager"
+    >
+  </picture>
+  <figcaption class="w-full flex gap-4 text-sm text-justify -mt-0 -mb-3 pr-4" style="right: -34rem;">
+    <svg class="mt-8 h-16 w-16 text-fg-highlight" loading="lazy" xmlns="http://www.w3.org/2000/svg" xml:space="preserve"
+      viewBox="0 0 5.497 5.184">
+      <g style="fill:currentColor;">
+        <path
+          d="M2597.144 3405.453c-.021.08 0 .17-.013.254 0 .045-.013.128.058.112h.45c0 .13 0 .263.013.393.03.043.103.013.15.022.07-.013.145.013.212-.013.022-.082 0-.174.013-.26v-.503c-.03-.044-.104-.013-.15-.021-.238 0-.477-.013-.713 0h-.013zm.513 4.185c-.02.082 0 .173-.013.26v.33c-.163 0-.33-.013-.492 0-.044.03-.013.103-.022.15 0 .073-.013.151.013.222.082.02.174 0 .26.013h.598c.044-.03.013-.103.021-.151v-.808c-.03-.044-.102-.013-.15-.02-.07.012-.145-.014-.212.012zm-4.793 0c-.022.082 0 .173-.013.26v.693c.03.044.103.013.15.02h.713c.044-.031.013-.102.021-.15 0-.072.013-.15-.013-.221-.082-.022-.173 0-.26-.013h-.235v-.578c-.03-.044-.104-.013-.15-.02-.073.012-.152-.014-.222.012zm0-4.185c-.022.082 0 .174-.013.26v.503c.03.044.103.013.15.02.074-.013.151.013.222-.013.02-.082 0-.174.013-.26.014-.046-.03-.15.029-.15h.454c.044-.03.013-.103.022-.15 0-.07.013-.145-.013-.212-.082-.02-.174 0-.26-.013-.199 0-.4-.013-.598 0h-.013z"
+          style="fill:currentColor;fill-opacity:1;stroke:none;stroke-width:.0102442;stroke-linecap:square;stroke-dasharray:none;stroke-dashoffset:0;paint-order:fill markers stroke"
+          transform="translate(-2592.683 -3405.431)" />
+        <path
+          d="M2593.838 3408.935q-.133.133-.259.185-.122.052-.285.052-.285 0-.448-.17-.163-.174-.163-.463 0-.319.233-.475.237-.155.719-.155h.13V3407.827q0-.1-.086-.144-.08-.048-.255-.048-.145 0-.27.026-.127.022-.297.085v-.581q.152-.044.322-.067.17-.022.36-.022.518 0 .737.222.222.223.222.726v1.108h-.574l-.074-.193zm-.155-.648q-.152 0-.223.048-.067.048-.067.166 0 .09.044.137.044.048.123.048.08 0 .159-.037.082-.04.111-.093v-.27zm2.287-2.086v2.93h-.741v-2.93zm2.21 2.882q-.123.044-.257.063-.133.022-.274.022-.378 0-.596-.196-.215-.2-.215-.549v-.755h-.326v-.556h.326v-.533h.741v.533h.563v.556h-.563v.518q0 .2.059.274.063.07.211.07.063 0 .145-.01.085-.016.185-.042z"
+          aria-label="alt"
+          style='font-weight:700;font-size:3.70417px;line-height:1.2;font-family:Luciole;-inkscape-font-specification:"Luciole Bold";text-align:center;letter-spacing:.171979px;word-spacing:0;text-anchor:middle;stroke:url(#swatch91);stroke-width:0;stroke-linecap:square;paint-order:fill markers stroke'
+          transform="translate(-2592.683 -3405.431)" />
+      </g>
+    </svg>
+
+    <div class="flex flex-col items-start gap-1">
+      <p>
+        <span class="hidden dark:block">
+          {% if intro.image.alt.dark %}
+          {{ intro.image.alt.dark }}
           {% else %}
-            src="{{ intro.image.dark }}"
+          {{ intro.image.alt }}
           {% endif %}
-          {% comment %}
-            The figcaption below always renders this same alt text visibly,
-            so alt="" here avoids a screen reader announcing it twice.
-          {% endcomment %}
-          alt=""
-          {% if dims.width > 0 %}
-            width="{{ dims.width }}"
-            height="{{ dims.height }}"
+        </span>
+        <span class="block dark:hidden">
+          {% if intro.image.alt.light %}
+          {{ intro.image.alt.light }}
+          {% else %}
+          {{ intro.image.alt }}
           {% endif %}
-          class="relative z-0 w-full h-full object-cover object-center mx-0 md:mt-16 md:mb-24 border-2 border-border transform scale-105 md:scale-150"
-          loading="eager"
-          >
-      </picture>
-      <figcaption
-        class="w-full flex gap-4 text-sm text-justify -mt-0 -mb-3 pr-4"
-        style="right: -34rem;"
-        >
-        <img src="/images/alt-text-icon.svg" alt="" class="w-7 h-7 mt-8">
-        <div class="flex flex-col items-start gap-1">
-          <p>
-          <span class="hidden dark:block">
-            {% if intro.image.alt.dark %}
-              {{ intro.image.alt.dark }}
-            {% else %}
-              {{ intro.image.alt }}
-            {% endif %}
-          </span>
-          <span class="block dark:hidden">
-            {% if intro.image.alt.light %}
-              {{ intro.image.alt.light }}
-            {% else %}
-              {{ intro.image.alt }}
-            {% endif %}
-          </span>
-        </p>
-    <button @click="showImageOverlay()"
-      class="text-fg dark:text-fg-highlight border border-fg dark:border-bg-raised px-3 pt-2 pb-1 hover:bg-primary hover:border-fg dark:hover:border-bg hover:text-fg dark:hover:text-bg focus:bg-primary focus:border-fg dark:focus:border-bg focus:text-fg dark:focus:text-bg">
-      Enbiggen image
-    </button>
-  </div>
-      </figcaption>
-  </figure>
+        </span>
+      </p>
+      <button @click="showImageOverlay()"
+        class="text-fg dark:text-fg-highlight border border-fg dark:border-bg-raised px-3 pt-2 pb-1 hover:bg-primary hover:border-fg dark:hover:border-bg hover:text-fg dark:hover:text-bg focus:bg-primary focus:border-fg dark:focus:border-bg focus:text-fg dark:focus:text-bg">
+        Enbiggen image
+      </button>
+    </div>
+  </figcaption>
+</figure>
 {% endif %}
