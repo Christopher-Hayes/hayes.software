@@ -65,37 +65,39 @@
       {% block content %}{% endblock %}
     </div>
   </div>
-  <footer class="mt-8 md:mt-16 mb-4 md:mb-6 w-full px-4 max-w-2xl mx-auto flex gap-3">
-    <a class="px-3.5 group flex justify-center items-center text-fg border border-fg dark:border-border bg-border dark:bg-bg hover:bg-primary-highlight hover:border-primary-highlight focus:bg-primary-highlight focus:border-primary-highlight focus:outline-2 focus:outline-offset-4 focus:outline-fg focus:outline-dashed"
-      href="#to-top-of-page-anchor">
-      <span class="sr-only">Jump back to top</span>
-      <!-- overflow-visible is required to get Chrome to render the SVG correctly. -->
-      <svg class="overflow-visible h-6 w-5 fill-current text-fg dark:text-fg group-hover:text-bg group-focus:text-bg" alt="">
-        <use href="#back-to-top-icon" />
-      </svg>
-    </a>
-    <div class="grow relative bg-border dark:bg-bg-raised border border-fg dark:border-none">
-      <p class="px-6 pt-4 pb-3 mx-auto w-full max-w-3xl text-base md:text-lg uppercase font-sharpie">
-        Edit this page
-        {% link "https://github.com/Christopher-Hayes/hayes.software/edit/main/{{ page.inputPath }}", "on GitHub" %}
-      </p>
-
-      <a href="/" class="group hidden md:block">
-        <!-- Unlike the nav's home link, this one has no visible text of its
-          own - this sr-only span is its only accessible name, not a
-          redundant echo of one, so it stays. -->
-        <span class="sr-only">Go to homepage</span>
-        <svg height="5rem" width="10rem"
-          class="absolute -right-3 -top-3.5 mx-auto text-fg dark:text-bg group-hover:text-primary dark:group-hover:text-fg group-focus:text-primary dark:group-focus:text-fg group-focus:outline-2 group-focus:outline-fg group-focus:outline-offset-4 group-focus:outline-dashed"
-          aria-hidden="true" focusable="false">
-          <use href="#logo" />
+  <footer class="mt-8 md:mt-16 mb-12 w-full px-4 max-w-2xl mx-auto">
+    <div class="flex gap-3">
+      <a class="px-3.5 group flex justify-center items-center text-fg border border-fg dark:border-border bg-border dark:bg-bg hover:bg-primary-highlight hover:border-primary-highlight focus:bg-primary-highlight focus:border-primary-highlight focus:outline-2 focus:outline-offset-4 focus:outline-fg focus:outline-dashed"
+        href="#to-top-of-page-anchor">
+        <span class="sr-only">Jump back to top</span>
+        <!-- overflow-visible is required to get Chrome to render the SVG correctly. -->
+        <svg class="overflow-visible h-6 w-5 fill-current text-fg dark:text-fg group-hover:text-bg group-focus:text-bg" alt="">
+          <use href="#back-to-top-icon" />
         </svg>
       </a>
+      <div class="grow relative bg-border dark:bg-bg-raised border border-fg dark:border-none">
+        <p class="px-6 pt-4 pb-3 mx-auto w-full max-w-3xl text-base md:text-lg uppercase font-sharpie">
+          Edit this page
+          {% link "https://github.com/Christopher-Hayes/hayes.software/edit/main/{{ page.inputPath }}", "on GitHub" %}
+        </p>
+
+        <a href="/" class="group hidden md:block">
+          <!-- Unlike the nav's home link, this one has no visible text of its
+            own - this sr-only span is its only accessible name, not a
+            redundant echo of one, so it stays. -->
+          <span class="sr-only">Go to homepage</span>
+          <svg height="5rem" width="10rem"
+            class="absolute -right-3 -top-3.5 mx-auto text-fg dark:text-bg group-hover:text-primary dark:group-hover:text-fg group-focus:text-primary dark:group-focus:text-fg group-focus:outline-2 group-focus:outline-fg group-focus:outline-offset-4 group-focus:outline-dashed"
+            aria-hidden="true" focusable="false">
+            <use href="#logo" />
+          </svg>
+        </a>
+      </div>
     </div>
+    <p class="mt-8 md:mt-10 text-center text-xs text-fg-muted">
+      Cookie-less analytics with <a href="https://plausible.io" target="_blank" rel="noopener noreferrer" class="text-fg underline underline-offset-2 hover:text-fg dark:hover:text-primary dark:group-hover:text-fg group-focus:text-fg dark:group-focus:text-bg">Plausible.io</a>
+    </p>
   </footer>
-  <p class="mb-12 mt-4 px-4 text-center text-xs text-fg-muted">
-    Cookie-less analytics with <a href="https://plausible.io" target="_blank" rel="noopener noreferrer" class="text-fg hover:text-fg dark:hover:text-primary dark:group-hover:text-fg group-focus:text-fg dark:group-focus:text-bg">Plausible.io</a>
-  </p>
   <script type="module">
     const runDeferredScripts = async () => {
       try {
